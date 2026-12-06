@@ -31,3 +31,4 @@
 .foot-brand span{color:var(--mut);font-size:14px}
 .btn.discord{background:#4752c4;border-color:#4752c4;color:#fff}
 .foot-brand img{flex:none}
+.foot-links{display:flex;gap:10px;flex-wrap:wrap}

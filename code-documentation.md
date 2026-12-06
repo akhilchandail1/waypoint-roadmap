@@ -265,3 +265,13 @@ Site: http://127.0.0.1:8000 · Database UI: http://127.0.0.1:54323
 1. User opens the roadmap → no member circles.
 2. User ticks "Show members" → circles appear; the choice is remembered in this browser.
 3. User opens a profile → GitHub and LinkedIn buttons sit under the name; on their own profile, "Add your GitHub or LinkedIn" opens the edit page.
+
+## [2026-12-06] Open source: MIT license and footer link
+
+**What changed:** Added an MIT `LICENSE` and an "Open source on GitHub" button in the footer next to Discord. The GitHub repo is public.
+
+**Why:** Requested: keep the project open source and link it from the site.
+
+**Files touched:** `LICENSE`, `site/index.html` (footer link), `site/people.css` (`.foot-links`).
+
+**Notes:** The link is hard-coded to the repo URL. Only the public publishable key belongs in `site/config.js`; never commit a secret or service_role key.
