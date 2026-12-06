@@ -1,0 +1,33 @@
+/* Brand, member circles and the footer community row */
+.eyebrow{color:var(--accent);font-weight:800;font-size:14px;margin-bottom:8px}
+.av{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:hsl(var(--h,220) 62% 36%);color:#fff;font-size:11px;font-weight:700;line-height:1;border:2px solid var(--card);box-shadow:0 0 0 1.5px var(--line)}
+.av.doing{box-shadow:0 0 0 2px var(--accent)}
+.av.done{box-shadow:0 0 0 2px var(--ok)}
+.av.you{outline:2px dashed var(--ink);outline-offset:3px}
+.av.more{background:var(--soft);color:var(--ink)}
+.stack{display:inline-flex;align-items:center;padding:3px}
+.stack .av+.av{margin-left:-4px}
+
+.peeps{display:flex;justify-content:center;margin-top:5px;text-decoration:none}
+.peeps .av{width:22px;height:22px;font-size:9px}
+.chip{align-content:center}
+
+.crew{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;padding:2px}
+.crew a{display:inline-flex;border-radius:50%;text-decoration:none;transition:transform .15s}
+.crew a:hover,.peeps .av[data-user]:hover{transform:translateY(-2px)}
+.peeps .av[data-user]{cursor:pointer}
+.people{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px;text-align:left}
+.people li{display:flex;align-items:center;gap:10px}
+.people li>span:last-child{overflow-wrap:anywhere}
+.d-body h4{margin:14px 0 4px;font-size:13px;color:var(--mut)}
+.people li{padding-left:3px}
+[data-more-people]{margin-top:10px}
+.key-note{flex-basis:100%;text-align:center;color:var(--mut)}
+
+.foot-community{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-block:28px}
+.foot-brand{display:flex;align-items:center;gap:14px}
+.foot-brand p{display:grid}
+.foot-brand b{font-size:19px}
+.foot-brand span{color:var(--mut);font-size:14px}
+.btn.discord{background:#4752c4;border-color:#4752c4;color:#fff}
+.foot-brand img{flex:none}

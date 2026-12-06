@@ -1,0 +1,10 @@
+node_modules/
+.claude-flow/
+.env
+
+.claude/
+supabase/.temp/
+supabase/snippets/
+AI Engineer Mind Map.html
+.DS_Store
+supabase/.branches/
