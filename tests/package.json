@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node db.test.mjs && node ui.test.mjs"
+    "test": "node db.test.mjs && node env.test.mjs && node ui.test.mjs"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.1"

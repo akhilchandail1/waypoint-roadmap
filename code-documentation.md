@@ -275,3 +275,22 @@ Site: http://127.0.0.1:8000 · Database UI: http://127.0.0.1:54323
 **Files touched:** `LICENSE`, `site/index.html` (footer link), `site/people.css` (`.foot-links`).
 
 **Notes:** The link is hard-coded to the repo URL. Only the public publishable key belongs in `site/config.js`; never commit a secret or service_role key.
+
+## [2026-12-06] Hosted settings come from .env
+
+**What changed:** `scripts/build-env.mjs` reads `.env` (or the host's environment variables) and writes `site/env.js`; `site/config.js` reads `window.ENV` for hosted values instead of hard-coded URL and key. `.env.example` lists the names. `.env` and `site/env.js` are git-ignored.
+
+**Why:** Requested, so deployment values are not edited into source. A browser cannot read `.env`, so a small build step generates a public file from it.
+
+**Files touched:** `scripts/build-env.mjs`, `.env.example`, `site/config.js`, `site/index.html` (loads `env.js`, tolerates it missing), `.gitignore`, `tests/env.test.mjs`, `tests/package.json`, `README.md`.
+
+**Notes:** Values in `env.js` are public. The script refuses `sb_secret_` keys and JWTs with role `service_role`. Local development is unchanged and needs no `.env`.
+
+**Test cases**
+| # | Scenario | Input / setup | Expected |
+|---|---|---|---|
+| 1 | Valid values | URL, publishable key, flags | `env.js` has them |
+| 2 | Secret key | `sb_secret_…` | Build fails, no `env.js` |
+| 3 | service_role JWT | role claim `service_role` | Build fails |
+
+**User workflow:** copy `.env.example` to `.env`, fill it in, run `node scripts/build-env.mjs`, deploy `site/`. On a host, set the variables in its dashboard and use the script as the build command.

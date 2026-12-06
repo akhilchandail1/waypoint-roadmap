@@ -47,7 +47,7 @@ Open http://127.0.0.1:8000. If you ran the demo data, log in with `demo@demo.exa
 
 Local services: API `http://127.0.0.1:54321`, database port `54322`, Supabase Studio `http://127.0.0.1:54323`.
 
-`site/config.js` picks the local stack automatically when the page is opened from `localhost` or `127.0.0.1`. The demo seed script only works against the local stack. Never run it against a hosted project.
+`site/config.js` picks the local stack automatically (no `.env` needed) when the page is opened from `localhost` or `127.0.0.1`. The demo seed script only works against the local stack. Never run it against a hosted project.
 
 ### Tests
 
@@ -58,6 +58,7 @@ npm test
 ```
 
 - `db.test.mjs` runs the migrations in an in-memory Postgres (PGlite) and checks security rules, counters and functions.
+- `env.test.mjs` checks the `.env` build script, including that secret keys are refused.
 - `ui.test.mjs` drives headless Chrome against a mock Supabase (needs Google Chrome installed). Pass a directory as an argument to save screenshots.
 
 ## System design
@@ -94,11 +95,11 @@ tests/         database and browser tests
 ## Deploy
 
 1. Create a Supabase project and run each file in `supabase/migrations/` in the SQL Editor, in name order.
-2. Put the project URL and publishable key in the `HOSTED` block of `site/config.js`.
+2. Copy `.env.example` to `.env` and fill in the project URL and publishable key. A browser cannot read `.env`, so `node scripts/build-env.mjs` turns it into `site/env.js` (not committed). On Netlify or Vercel, set the same names as environment variables in the dashboard and use `node scripts/build-env.mjs` as the build command, with `site` as the publish directory.
 3. Enable Google in Supabase (Authentication > Providers) with an OAuth client from Google Cloud, and add your site URL under Authentication > URL Configuration.
-4. Publish the `site/` folder on any static host (Netlify, Vercel, GitHub Pages). There is no build command.
+4. Publish the `site/` folder on any static host. The only build step is `node scripts/build-env.mjs`.
 
-**Never put a secret or `service_role` key in `site/config.js` or anywhere in this repo.** Only the publishable key is meant to be public.
+**Never put a secret or `service_role` key in `.env`, `site/config.js` or anywhere in this repo.** Everything in `env.js` is public to every visitor; the publishable key is safe there because row level security protects the data. The build script refuses a key that looks like a secret. `.env` and `site/env.js` are git-ignored.
 
 ## Editing the roadmap
 
