@@ -11,7 +11,7 @@ function members(title, sub, load) {
     await authReady;
     if (!alive()) return;
     if (!sb) { el.innerHTML = shell(head(title, sub) + '<p class="empty">The community isn\'t connected yet. Add your Supabase URL and key in config.js.</p>'); return; }
-    if (!me) { el.innerHTML = shell(head(title, sub) + '<div class="empty"><p>Sign in to see the community. Your name, and the topics you complete or are learning, will be visible to other members.</p><div class="actions"><button class="btn" data-signin>Log in</button><button class="btn ghost" data-signin="signup">Sign up</button></div></div>'); return; }
+    if (!me) { el.innerHTML = shell(head(title, sub) + '<div class="empty"><p>Sign in to see the community. Your name, and the topics you complete or are learning, will be visible to other members.</p><div class="actions"><button class="btn" data-signin>Sign in</button></div></div>'); return; }
     await load(el, arg, alive);
   };
 }

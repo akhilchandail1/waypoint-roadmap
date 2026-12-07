@@ -103,7 +103,7 @@ async function signOut() {
 function drawAccount() {
   const el = $("account");
   el.hidden = false;
-  el.innerHTML = me ? `<a class="btn ghost sm who" href="#/u/${encodeURIComponent(userId)}">${esc(me.name)}</a>` : '<a class="btn ghost sm" href="#/login" data-signin>Log in</a><a class="btn sm" href="#/signup" data-signin="signup">Sign up</a>';
+  el.innerHTML = me ? `<a class="btn ghost sm who" href="#/u/${encodeURIComponent(userId)}">${esc(me.name)}</a>` : '<a class="btn sm" href="#/login" data-signin>Sign in</a>';
 }
 async function onSession(session) {
   const id = session?.user?.id ?? null;
@@ -136,5 +136,5 @@ document.addEventListener("click", e => {
   if (!el) return;
   e.preventDefault();
   rememberPage();
-  location.hash = el.dataset.signin === "signup" ? "#/signup" : "#/login";
+  location.hash = "#/login";
 });

@@ -1,10 +1,10 @@
-/* Log in and sign up pages */
+/* Sign in and create account pages */
 const isAuthHash = hash => /^#\/(login|signup)\b/.test(hash);
 
 function authError(err) {
   const msg = {
     invalid_credentials: "That email and password don't match.",
-    user_already_exists: "That email already has an account. Log in instead.",
+    user_already_exists: "That email already has an account. Sign in instead.",
     weak_password: "Use a password of at least 8 characters.",
     email_address_invalid: "That email address isn't valid.",
     over_request_rate_limit: "Too many attempts. Wait a little and try again."
@@ -16,7 +16,7 @@ function authError(err) {
 
 function authPage(mode) {
   const join = mode === "signup";
-  const title = join ? "Sign up" : "Log in";
+  const title = join ? "Create account" : "Sign in";
   return {
     title,
     load: async (el, _arg, alive) => {
@@ -24,7 +24,7 @@ function authPage(mode) {
       if (!alive()) return;
       if (me) { el.innerHTML = shell(head(title, `You're signed in as ${esc(me.name)}.`) + '<div class="empty"><a class="btn" href="#/profile">Go to your profile</a></div>'); return; }
       const email = !!sb && !!CONFIG.emailAuth, google = !!sb && !!CONFIG.google;
-      el.innerHTML = shell(`${head(title, join ? "Create an account to sync progress and join the community." : "Welcome back.")}
+      el.innerHTML = shell(`${head(title, join ? "Create an account to sync progress and join the community." : "Sign in to sync progress and join the community.")}
         <div class="auth">
           <button type="button" class="btn ghost" ${google ? "data-google" : "disabled"}>Continue with Google${google ? "" : " (coming soon)"}</button>
           ${email || !sb ? `<p class="or"><span>or use email</span></p>
@@ -33,9 +33,9 @@ function authPage(mode) {
             <label class="field">Email<input name="email" type="email" autocomplete="email" required></label>
             <label class="field">Password<input name="password" type="password" autocomplete="${join ? "new-password" : "current-password"}" required></label>
             <p class="error" role="alert">${sb ? "" : "Accounts aren't connected yet."}</p>
-            <button class="btn" ${email ? "" : "disabled"}>${join ? "Create account" : "Log in"}</button>
+            <button class="btn" ${email ? "" : "disabled"}>${join ? "Create account" : "Sign in"}</button>
           </form>` : ""}
-          <p class="hint">${join ? 'Already have an account? <a href="#/login">Log in</a>' : 'New here? <a href="#/signup">Sign up</a>'}</p>
+          ${email ? `<p class="hint">${join ? 'Already have an account? <a href="#/login">Sign in</a>' : 'New here? <a href="#/signup">Create an account</a>'}</p>` : ""}
         </div>`);
       el.querySelector("[data-google]")?.addEventListener("click", signIn);
       el.querySelector("form")?.addEventListener("submit", async e => {
@@ -51,7 +51,7 @@ function authPage(mode) {
             ? await sb.auth.signUp({ email: address, password, options: { data: { full_name: name } } })
             : await sb.auth.signInWithPassword({ email: address, password });
           if (failed) throw failed;
-          if (!data.session) error.textContent = "Check your email to confirm your account, then log in.";
+          if (!data.session) error.textContent = "Check your email to confirm your account, then sign in.";
         } catch (err) { error.textContent = authError(err); button.disabled = false; }
       });
     }

@@ -1,6 +1,10 @@
 /* The flowchart roadmap and the build ideas list */
 const ui = { hideOpt: store.get("air.hideOpt", false), showPeople: store.get("air.showPeople", false), ideas: "all", followers: null, people: null };
 
+const fitMap = () => document.documentElement.style.setProperty("--fit", Math.min(1, (document.documentElement.clientWidth - 24) / 640));
+fitMap();
+addEventListener("resize", fitMap);
+
 function chip(t) {
   const s = status[t.id] || "";
   const mark = s ? `<span class="vh">, ${STATUS[s]}</span>` : "";
@@ -25,7 +29,7 @@ function banner() {
   if (!sb) return "";
   if (me) return `<div class="join"><p>You're following this roadmap.</p><a class="btn sm" href="#/community">See who is where</a></div>`;
   const n = ui.followers;
-  return `<div class="join"><p>${n > 1 ? `Join ${n} people following this roadmap.` : "Follow this roadmap and appear on the leaderboard."}</p><button class="btn sm" data-signin="signup">Sign up</button></div>`;
+  return `<div class="join"><p>${n > 1 ? `Join ${n} people following this roadmap.` : "Follow this roadmap and appear on the leaderboard."}</p><button class="btn sm" data-signin>Sign in</button></div>`;
 }
 
 PAGES.home = {

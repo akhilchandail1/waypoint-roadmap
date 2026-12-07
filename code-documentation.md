@@ -314,3 +314,29 @@ Site: http://127.0.0.1:8000 · Database UI: http://127.0.0.1:54323
 **Why:** Speed Insights was merged into `site/index.html` from GitHub, which made the statement wrong.
 
 **Files touched:** `site/privacy.html`.
+
+## [2026-12-07] Phone and tablet layout fixes
+
+**What changed:** On phones the whole main navigation is visible, the leaderboard shows each row as a card, project tabs wrap on very narrow screens, long titles wrap, the topic drawer and chat use the visible viewport height, and touch screens get larger tap targets. README updated.
+
+**Why:** At 390px "Chat" was off screen and the leaderboard hid the Done and Points columns.
+
+**Files touched:** `site/styles.css`, `site/views.css`, `site/community.css`, `tests/ui.test.mjs`, `README.md`.
+
+**Notes:** The leaderboard card layout is CSS only and places cells by column position, so update the `td:nth-child` rules in `community.css` if a column is added or moved.
+
+**Test cases:** `ui.test.mjs` checks 1440, 1024, 768, 390 and 320px: no sideways scroll, and nav links, tabs and table cells stay on screen.
+
+**User workflow:** User opens the site on a phone → every nav item is reachable → the leaderboard shows points without sideways scrolling.
+
+## [2026-12-07] Whole roadmap on phones, one Sign in button
+
+**What changed:** Narrow screens keep the three-column flowchart instead of stacking it; under 664px it is laid out 640px wide and scaled with CSS `zoom`. The header, join banner and community gate now have a single "Sign in" button.
+
+**Why:** Requested: show the map as roadmap.sh does, and drop the separate Log in and Sign up buttons.
+
+**Files touched:** `site/community.css`, `site/roadmap.js` (`--fit`), `site/auth.js`, `site/cloud.js`, `site/community.js`, `site/panel.js`, `tests/ui.test.mjs`, `README.md`.
+
+**Notes:** Text on the map is small on phones by design; readers pinch to zoom or tap a topic. `#/signup` still exists, reached from "Create an account" on the sign-in page when email sign-in is on. With Google only, the one button covers both.
+
+**User workflow:** Visitor taps Sign in → continues with Google, or signs in by email, or follows "Create an account".

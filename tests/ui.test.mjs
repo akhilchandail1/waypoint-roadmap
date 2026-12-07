@@ -170,17 +170,24 @@ try {
     await js('drawTopicShares = __keep; drawer.close()'); await sleep(200);
   });
   const pages = [['#/u/u2', 'member'], ['#/forum', 'forum'], ['#/forum/1', 'idea'], ['', 'roadmap'], ['#/community', 'community'], ['#/leaderboard', 'leaderboard'], ['#/projects', 'projects'], ['#/library', 'library'], ['#/chat', 'chat'], ['#/profile', 'profile'], ['#/ideas', 'ideas'], ['#/topic/chunk', 'topic']];
-  await test('no page scrolls sideways at four widths', async () => {
+  const fits = () => js('[...document.querySelectorAll(".nav a, .tabs a, .table td")].every(e => { const r = e.getBoundingClientRect(); return r.right <= innerWidth + 1 && r.left >= -1 })');
+  await test('no page scrolls sideways at five widths; nav, tabs and tables stay on screen', async () => {
     const wide = [];
-    for (const [w, h] of [[1440, 900], [1024, 768], [768, 1024], [390, 844]]) {
+    for (const [w, h] of [[1440, 900], [1024, 768], [768, 1024], [390, 844], [320, 640]]) {
       await size(w, h);
       for (const [hash, name] of pages) {
         await go(hash || '#/'); await js('scrollTo({top:0,behavior:"instant"})'); await sleep(150); await shot(`${name}-${w}`);
-        if (await js('document.documentElement.scrollWidth > innerWidth')) wide.push(`${name}@${w}`);
+        if (await js('document.documentElement.scrollWidth > innerWidth') || (name !== 'topic' && !await fits())) wide.push(`${name}@${w}`);
         if (name === 'topic') { await js('drawer.close()'); await sleep(150); }
       }
     }
     assert.deepEqual(wide, []);
+  });
+  await test('a phone shows the whole map, branches on both sides of the line', async () => {
+    await size(390, 844); await go('#/'); await sleep(400);
+    assert.ok(await js('(() => { const s = document.querySelector(".stage"), r = q => s.querySelector(q).getBoundingClientRect(); return r(".box.left").right < r(".node").left && r(".node").right < r(".box.right").left && r(".box.left").left >= 0 && r(".box.right").right <= innerWidth })()'));
+    await shot('map-390'); await js('scrollTo({top:700,behavior:"instant"})'); await sleep(200); await shot('map-390-scrolled');
+    await size(768, 1024); await go('#/community'); await go('#/'); await js('scrollTo({top:500,behavior:"instant"})'); await sleep(300); await shot('map-768');
   });
   await test('signing out removes personal data from the browser', async () => {
     await js('signOut()'); await sleep(800);
@@ -188,6 +195,7 @@ try {
   });
   await test('log in rejects bad input, sign up creates a session; fits a phone', async () => {
     await size(390, 844); await go('#/login');
+    assert.deepEqual(await js('[...document.querySelectorAll("#account a")].map(a=>a.textContent)'), ['Sign in']);
     assert.ok(await js('document.querySelector(".auth > .btn").disabled'));
     assert.equal(await js('document.documentElement.scrollWidth > innerWidth'), false);
     await js('{ const f=document.querySelector(".auth form"); f.elements.email.value="a@b.co"; f.elements.password.value="wrong-pass"; f.requestSubmit() }'); await sleep(300);

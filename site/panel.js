@@ -19,7 +19,7 @@ function openTopic(t) {
     <h3>My links</h3><div class="mylinks" id="mylinks"></div>
     <form class="addl" id="addl" novalidate><input id="lu" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://" aria-label="Link address"><input id="ln" maxlength="120" placeholder="Label (optional)" aria-label="Link label"><button class="btn sm">Add link</button></form>
     <p class="error" id="lerr" role="alert"></p>
-    ${sb ? `<h3>Community</h3><p class="hint">Notes and links stay private until you publish them.</p><div class="actions">${me ? '<button class="btn sm" data-act="share-note">Publish my note</button>' : '<button class="btn sm" data-signin>Log in to publish</button>'}<a class="btn ghost sm" href="#/library/${t.id}">See what others shared</a></div><section id="topic-shares" aria-live="polite"></section><section id="topic-people" aria-live="polite"></section>` : ""}
+    ${sb ? `<h3>Community</h3><p class="hint">Notes and links stay private until you publish them.</p><div class="actions">${me ? '<button class="btn sm" data-act="share-note">Publish my note</button>' : '<button class="btn sm" data-signin>Sign in to publish</button>'}<a class="btn ghost sm" href="#/library/${t.id}">See what others shared</a></div><section id="topic-shares" aria-live="polite"></section><section id="topic-people" aria-live="polite"></section>` : ""}
    </div>
    <div class="d-foot">${prev ? `<a class="btn ghost sm" href="#/topic/${prev.id}" data-step>← Previous</a>` : "<span></span>"}${next ? `<a class="btn ghost sm" href="#/topic/${next.id}" data-step>Next topic →</a>` : ""}</div>`;
   drawLinks();

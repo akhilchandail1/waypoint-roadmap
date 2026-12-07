@@ -49,4 +49,12 @@ textarea{min-height:130px;resize:vertical}
 
 @media (max-width:560px){
  .addl{grid-template-columns:minmax(0,1fr)}
+ .page{padding-top:28px}
+ .d-head,.d-foot{padding-inline:18px}
+ .d-body{padding-inline:18px}
+}
+@media (pointer:coarse){
+ .seg button{min-height:44px}
+ .check{min-height:44px}
+ .check input{width:22px;height:22px}
 }
