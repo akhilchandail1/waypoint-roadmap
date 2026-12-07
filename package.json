@@ -1,0 +1,22 @@
+{
+  "name": "waypoint-roadmap",
+  "version": "1.0.0",
+  "description": "A community roadmap for becoming an AI engineer",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-env.mjs",
+    "serve": "python3 scripts/serve.py",
+    "test": "cd tests && npm test"
+  },
+  "keywords": [
+    "ai",
+    "roadmap",
+    "learning"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@vercel/speed-insights": "^1.0.12"
+  }
+}
