@@ -306,3 +306,11 @@ Site: http://127.0.0.1:8000 · Database UI: http://127.0.0.1:54323
 **Notes:** Plain static pages, readable without JavaScript. The privacy page describes the current schema and services; update it and its date when data collected, visibility rules or providers change. The Discord invite is hard-coded in both pages and does not follow `DISCORD_INVITE`. The text has not had legal review.
 
 **User workflow:** User clicks a footer link → the page opens → "Back to the roadmap" returns home.
+
+## [2026-12-07] Privacy page mentions Vercel Speed Insights
+
+**What changed:** Replaced the "no analytics" statement in `site/privacy.html` with a description of Speed Insights.
+
+**Why:** Speed Insights was merged into `site/index.html` from GitHub, which made the statement wrong.
+
+**Files touched:** `site/privacy.html`.
