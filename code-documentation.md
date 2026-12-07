@@ -294,3 +294,15 @@ Site: http://127.0.0.1:8000 · Database UI: http://127.0.0.1:54323
 | 3 | service_role JWT | role claim `service_role` | Build fails |
 
 **User workflow:** copy `.env.example` to `.env`, fill it in, run `node scripts/build-env.mjs`, deploy `site/`. On a host, set the variables in its dashboard and use the script as the build command.
+
+## [2026-12-07] Privacy Policy and Terms of Service pages
+
+**What changed:** Added `site/privacy.html` and `site/terms.html`, linked from the footer.
+
+**Why:** Google's OAuth branding screen asks for both links.
+
+**Files touched:** `site/privacy.html`, `site/terms.html`, `site/index.html` (footer links), `site/styles.css` (`.foot-legal`, `.legal`).
+
+**Notes:** Plain static pages, readable without JavaScript. The privacy page describes the current schema and services; update it and its date when data collected, visibility rules or providers change. The Discord invite is hard-coded in both pages and does not follow `DISCORD_INVITE`. The text has not had legal review.
+
+**User workflow:** User clicks a footer link → the page opens → "Back to the roadmap" returns home.

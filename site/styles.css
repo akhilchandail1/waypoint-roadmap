@@ -48,6 +48,12 @@ kbd{font:700 12px "JetBrains Mono",monospace;border:1px solid var(--line);border
 .bar.full i{background:var(--ok)}
 
 .foot{border-top:1px solid var(--line);margin-top:72px;background:var(--soft)}
+.foot-legal{display:flex;gap:20px;flex-wrap:wrap;padding-bottom:24px;font-size:14px;color:var(--mut)}
+.legal{max-width:760px;padding-block:48px 72px}
+.legal h2{font-size:21px;margin:32px 0 8px}
+.legal p,.legal ul{margin:12px 0 0}
+.legal li{margin-top:6px}
+.legal .legal-nav{margin-top:40px}
 
 dialog{border:0;padding:0;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:rgb(8 12 20 / .5)}
